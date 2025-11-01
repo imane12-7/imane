@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Programme : guessinggame.sh
+# Description : L'utilisateur doit deviner le nombre de fichiers dans le répertoire courant.
+
+function ask_guess {
+    echo "Combien de fichiers se trouvent dans le répertoire actuel ?"
+    read guess
+}
+
+# On compte le nombre de fichiers dans le répertoire courant
+file_count=$(ls -1 | wc -l)
+
+echo "Bienvenue dans le jeu de devinette !"
+echo "Essayez de deviner combien de fichiers il y a dans ce dossier."
+
+ask_guess
+
+while [[ $guess -ne $file_count ]]
+do
+    if [[ $guess -lt $file_count ]]
+    then
+        echo "Trop bas ! Essayez encore."
+    else
+        echo "Trop haut ! Essayez encore."
+    fi
+    ask_guess
+done
+
+echo "Félicitations ! 🎉 Vous avez trouvé le bon nombre de fichiers : $file_count"
+README.md: guessinggame.sh
+	echo "# Jeu de devinette en Bash" > README.md
+	echo "" >> README.md
+	echo "## Date et heure d'exécution de make" >> README.md
+	date >> README.md
+	echo "" >> README.md
+	echo "## Nombre de lignes de code dans guessinggame.sh" >> README.md
+	wc -l < guessinggame.sh >> README.md
+	echo "" >> README.md
+	echo "Ce projet a été généré automatiquement par le Makefile." >> README.md
